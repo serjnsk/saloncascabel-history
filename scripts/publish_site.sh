@@ -4,6 +4,10 @@
 set -e
 cd "$(dirname "$0")/.."
 "${PYTHON:-python3}" scripts/build_site.py _site
+# старые ссылки на «Змею» из корня ведут в её папку
+for f in chronology positions money schemes works team; do
+  printf '<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Страница переехала</title><script>location.replace("saloncascabel/%s.html"+location.hash)</script><meta http-equiv="refresh" content="1;url=saloncascabel/%s.html"><a href="saloncascabel/%s.html">Страница переехала</a>\n' $f $f $f > _site/$f.html
+done
 git fetch -q origin gh-pages 2>/dev/null && parent="-p FETCH_HEAD" || parent=""
 index="$(git rev-parse --absolute-git-dir)/pages-index"
 rm -f "$index"
